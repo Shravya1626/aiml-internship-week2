@@ -1,0 +1,8 @@
+step,action,why
+Missing,Filled Age with median of Pclass+Sex group,Age depends on class and sex; median is robust to outliers
+Missing,Filled Embarked with the most common port,Very few missing values
+Missing,Created HasCabin flag and dropped Cabin,Too many missing values to fill reliably
+Outliers,Capped Fare at 99th percentile (249.0); 9 rows changed,Keep all rows but reduce the pull of extreme fares
+Outliers,Kept Age outliers,They are valid ages
+Encoding,Created Sex_male (binary),Two categories
+Encoding,"One-hot encoded Embarked -> ['Embarked_Q', 'Embarked_S']",No natural order between ports
